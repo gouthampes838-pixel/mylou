@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Goldie ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+    margin-top: 20px;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+/* Fade animation */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Floating hearts */
+.heart, .cat {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey Goldie ❤️</h1>
+<p>I made something for you… tap below</p>
+
+<p style="font-size:2rem; cursor:pointer;" onclick="unlock()">🐱❤️</p>
+
+<div id="mainContent" class="hidden fade-in">
+
+    <button onclick="showSection('date')">Our First Date</button>
+    <button onclick="showSection('soft')">The Soft Launch</button>
+    <button onclick="showSection('hard')">The Hard Launch</button>
+    <button onclick="showSection('final')">Final Message</button>
+
+    <!-- FIRST DATE -->
+    <div id="date" class="hidden fade-in">
+        <h2>Our First Date ✨</h2>
+        <img src="date1.jpg">
+        <img src="date2.jpg">
+        <p>The day everything quietly started changing.</p>
+    </div>
+
+    <!-- SOFT LAUNCH -->
+    <div id="soft" class="hidden fade-in">
+        <h2>The Soft Launch 🌙</h2>
+        <img src="soft1.jpg">
+        <img src="soft2.jpg">
+        <p>When it was just ours… before the world knew.</p>
+    </div>
+
+    <!-- HARD LAUNCH -->
+    <div id="hard" class="hidden fade-in">
+        <h2>The Hard Launch 🚀</h2>
+        <img src="hard1.jpg">
+        <img src="hard2.jpg">
+        <p>When the world finally caught up with us.</p>
+    </div>
+
+    <!-- FINAL MESSAGE -->
+    <div id="final" class="hidden fade-in">
+        <h2>For You ❤️</h2>
+        <p id="typedText"></p>
+    </div>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Unlock screen
+function unlock() {
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+}
+
+// Show sections
+function showSection(id) {
+    let sections = document.querySelectorAll('.hidden');
+    sections.forEach(sec => {
+        if(sec.id) sec.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+
+    if(id === "final"){
+        document.getElementById("typedText").innerHTML = "";
+        typeEffect();
+    }
+}
+
+// Typing message
+let text = `The past 6 months have been nothing short of a pipe dream.  
+A woman who once left me confused and mesmerized has stood by my side through everything… cheering me on.  
+
+Confusing, turbulent, even silent at times… but somehow, we never gave up on us.  
+
+I hope to be the skies and the green trees you look for on a sunny day.  
+I hope to be the shoulder you lean on whenever you need one.  
+I hope to do the most random things with you every day for as long as life allows.  
+
+I hope to be your biggest cheerleader in every little and big victory.  
+
+I love you, my rasmalai.  
+
+To my dear Goldie,  
+– Your Batman ❤️`;
+
+let i = 0;
+
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 35);
+    }
+}
+
+// Floating hearts + cats (FULL CHAOS)
+setInterval(() => {
+    let el = document.createElement("div");
+    el.className = Math.random() > 0.5 ? "heart" : "cat";
+    el.innerHTML = Math.random() > 0.5 ? "❤️" : "🐱";
+    el.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 6000);
+}, 300);
+
+</script>
+
+</body>
+</html>
